@@ -2,7 +2,8 @@ FROM node:lts-alpine AS build
 
 WORKDIR /app
 
-RUN corepack enable && corepack prepare pnpm@10 --activate
+# Newer Node images no longer include corepack
+RUN npm install -g pnpm@10
 
 COPY package.json pnpm-lock.yaml .npmrc ./
 RUN pnpm install --frozen-lockfile

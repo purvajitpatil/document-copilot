@@ -1,12 +1,37 @@
 # Document Copilot
 
-An internal AI chatbot that lets analysts query a corpus of documents in plain English and get sourced, citable answers.
+**Ask questions about SEC filings in plain English and get answers with a citation for every claim.** If a citation does not hold up, the answer is not shown.
 
-## The client
+`Python` `FastAPI` `Pydantic AI` `PostgreSQL` `pgvector` `React` `TypeScript` `Docker`
 
-**Driftwood Capital** — fictional independent investment research firm. Their analysts spend half their week reading 10-Ks and 10-Qs before they can produce any original analysis. Document Copilot eats that intake work so they can skip straight to insight.
+## Highlights
 
-Full brief: [docs/client-brief.md](docs/client-brief.md)
+- **Hybrid search:** semantic search (pgvector) and PostgreSQL full-text search run in parallel and are merged with reciprocal rank fusion.
+- **Agent with typed output:** it searches and reads filings with tools, then returns a structured answer with numbered citations.
+- **Fails closed:** a validator compares each cited claim with its source passage before the answer is released.
+- **Keeps working in part:** if the embedding service is down, search falls back to full-text results.
+- **119 backend tests** pass without any outside service, not counting the document-parsing tests, which need the `ingest` extra. CI runs lint, tests and the front-end build.
+
+## How it works
+
+```mermaid
+flowchart LR
+  U[Analyst] --> W[React app]
+  W -->|question + JWT| A[FastAPI]
+  A --> G[Agent]
+  G --> S[Semantic search<br/>pgvector]
+  G --> F[Full-text search<br/>PostgreSQL]
+  S --> R[Rank fusion]
+  F --> R
+  R --> G
+  G --> V{Citations<br/>supported?}
+  V -->|yes| W
+  V -->|no| X[Clear error,<br/>no answer]
+```
+
+Details: [Architecture](docs/architecture.md) · [Retrieval](backend/app/retrieval/README.md) · [Assistant](backend/app/assistant/README.md)
+
+The project is written for a fictional client, an investment research firm whose analysts lose half their week to reading 10-Ks and 10-Qs. [Read the brief](docs/client-brief.md).
 
 ## Stack
 

@@ -1,5 +1,7 @@
 # Document Copilot
 
+[![CI](https://github.com/purvajitpatil/document-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/purvajitpatil/document-copilot/actions/workflows/ci.yml)
+
 **Ask questions about SEC filings in plain English and get answers with a citation for every claim.** If a citation does not hold up, the answer is not shown.
 
 `Python` `FastAPI` `Pydantic AI` `PostgreSQL` `pgvector` `React` `TypeScript` `Docker`
@@ -10,7 +12,7 @@
 - **Agent with typed output:** it searches and reads filings with tools, then returns a structured answer with numbered citations.
 - **Fails closed:** a validator compares each cited claim with its source passage before the answer is released.
 - **Keeps working in part:** if the embedding service is down, search falls back to full-text results.
-- **119 backend tests** pass without any outside service, not counting the document-parsing tests, which need the `ingest` extra. CI runs lint, tests and the front-end build.
+- **119 backend tests** pass without any outside service, not counting the document-parsing tests, which need the `ingest` extra. CI runs lint, tests and the front-end build, and fails when the tests cover less than 85% of the `app` package. Document parsing is not part of that number.
 
 ## How it works
 

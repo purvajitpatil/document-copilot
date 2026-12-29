@@ -32,7 +32,7 @@ jobs:
       # secrets are needed. Integration tests (live Supabase/LLM) are excluded.
       # test_chunk_and_embed / test_chunking need the heavy `ingest` extra (docling).
       - run: >
-          uv run pytest -q -m "not integration"
+          uv run --with pytest-cov pytest -q --cov=app --cov-fail-under=85 -m "not integration"
           --ignore=tests/ingest/test_chunk_and_embed.py
           --ignore=tests/ingest/test_chunking.py
 
